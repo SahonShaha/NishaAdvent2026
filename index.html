@@ -50,6 +50,7 @@ header p{margin-top:10px;opacity:.8;font-size:1.05rem}
 /* TEST-ONLY: delete this block with the test bar */
 .testbar{display:flex;justify-content:center;align-items:center;gap:10px;margin:22px auto 0;font-size:.85rem;flex-wrap:wrap}
 .testbar button{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.testbar[hidden]{display:none}
 .testbar .step{padding:8px 13px}
 .testbar button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 .testbar b{display:inline-block;min-width:92px;text-align:center}
@@ -121,9 +122,9 @@ header p{margin-top:10px;opacity:.8;font-size:1.05rem}
   <button class="keybtn" id="keyBtn" aria-label="Test mode" aria-pressed="false"><span class="k"></span></button>
 </main>
 
-<div class="overlay" id="codeOverlay" role="dialog" aria-modal="true" aria-label="Enter code">
+<div class="overlay" id="codeOverlay" role="dialog" aria-modal="true" aria-label="Sahon only zone! Keep out!!">
   <div class="codebox">
-    <label for="codeInput">Enter code</label>
+    <label for="codeInput">Sahon only zone! Keep out!!</label>
     <input id="codeInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p id="codeErr" role="alert"></p>
     <div class="row"><button id="codeCancel" type="button">Cancel</button><button id="codeGo" type="button">Unlock</button></div>
