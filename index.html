@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Nisha &lt;3</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#4a0d24; --cranberry:#8c1535; --berry:#c8102e; --rose:#f48fb1;
+  --blush:#ffe3ec; --holly:#2e8b57; --cream:#fff4ec;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--ink);min-height:100dvh;
+  background:
+    radial-gradient(circle at 15% 8%,rgba(255,255,255,.4),transparent 45%),
+    radial-gradient(circle at 88% 92%,rgba(200,16,46,.28),transparent 50%),
+    linear-gradient(160deg,#fbb8cf,#ee7aa4);
+  background-attachment:fixed;
+  padding:max(24px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+header{text-align:center;max-width:620px;margin:16px auto 28px}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+header p{margin-top:10px;opacity:.8;font-size:1.05rem}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.6vw,14px);max-width:760px;margin:0 auto}
+.door{
+  position:relative;aspect-ratio:1;border:0;border-radius:14px 14px 6px 6px;cursor:pointer;
+  font-family:var(--serif);font-weight:800;font-size:clamp(1.2rem,5vw,2.2rem);color:var(--cream);
+  display:grid;place-items:center;transition:transform .15s ease;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);
+}
+.door:nth-child(3n+1){background:var(--berry)}
+.door:nth-child(3n+2){background:var(--holly)}
+.door:nth-child(3n){background:var(--cream);color:var(--cranberry)}
+.door:hover:not(.locked){transform:translateY(-3px)}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.door.locked{opacity:.5;filter:saturate(.6);cursor:not-allowed}
+.door .lock{position:absolute;bottom:6px;right:8px;font-size:.8rem}
+.door.today::after{content:"";position:absolute;inset:-5px;border-radius:18px 18px 9px 9px;border:2px dashed var(--ink)}
+.door.opened .num{opacity:.55}
+.door .tick{position:absolute;top:5px;left:8px;font-size:.7rem;font-family:var(--sans)}
+.toast{max-width:760px;margin:18px auto 0;text-align:center;font-size:.9rem;min-height:1.3em}
+
+/* TEST-ONLY: delete this block with the test bar */
+.testbar{display:flex;justify-content:center;align-items:center;gap:10px;margin:22px auto 0;font-size:.85rem;flex-wrap:wrap}
+.testbar button{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.testbar .step{padding:8px 13px}
+.testbar button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.testbar b{display:inline-block;min-width:92px;text-align:center}
+
+/* Popup */
+.overlay{position:fixed;inset:0;background:rgba(74,13,36,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));z-index:10}
+.overlay.open{display:flex}
+.player{
+  width:min(420px,100%);max-height:100%;overflow:auto;border-radius:20px;padding:18px 18px 22px;color:var(--cream);
+  background:linear-gradient(180deg,#8c1535 0%,#1f0f16 70%);
+  box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .22s ease-out;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px;padding:0 4px}
+.top button{background:rgba(0,0,0,.3);border:0;color:var(--cream);width:40px;height:40px;border-radius:50%;font-size:1rem;cursor:pointer}
+.embed{border-radius:12px;overflow:hidden;min-height:352px;background:rgba(0,0,0,.25)}
+.embed iframe{display:block;width:100%;border:0}
+.nav{display:flex;gap:10px;margin:14px 0}
+.nav button{flex:1;min-height:46px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:var(--cream);font:inherit;font-weight:700;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav button:focus-visible,.top button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.note{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+.note h2{font-size:.85rem;font-weight:700;margin-bottom:6px}
+.note p{font-size:.92rem;line-height:1.5;color:#e8dde1;min-height:1.5em}
+.note p:empty::before{content:"A note will appear here.";opacity:.5}
+.hint{font-size:.78rem;color:#c9b8be;margin-top:12px;text-align:center;line-height:1.4}
+.hint a{color:var(--rose)}
+@media (max-width:520px){
+  .overlay{align-items:flex-end;padding:0}
+  .player{width:100%;max-height:94dvh;border-radius:22px 22px 0 0;padding-bottom:max(22px,env(safe-area-inset-bottom));animation:sheet .25s ease-out}
+}
+@media (prefers-reduced-motion:reduce){.player{animation:none}.door{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>For Nisha &lt;3</h1>
+  <p>25 songs that made me think of you. Enjoy!</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="toast" id="toast"></p>
+  <!-- TEST-ONLY START -->
+  <div class="testbar">
+    <button id="testToggle" aria-pressed="false">Test mode: off</button>
+    <span id="testCtl" hidden>
+      <button class="step" id="dayMinus" aria-label="Earlier day">−</button>
+      <b id="testDay">Day 25</b>
+      <button class="step" id="dayPlus" aria-label="Later day">+</button>
+    </span>
+  </div>
+  <!-- TEST-ONLY END -->
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Today’s song">
+  <div class="player">
+    <div class="top"><span id="dayLabel">December 1</span><button id="close" aria-label="Close">✕</button></div>
+    <div class="embed"><div id="embedHost"></div></div>
+    <div class="nav">
+      <button id="prev">‹ Previous day</button>
+      <button id="next">Next day ›</button>
+    </div>
+    <div class="note"><h2>Note</h2><p id="note"></p></div>
+    <p class="hint">Log in to Spotify in this browser to hear full songs. Otherwise you’ll hear 30-second previews. <a id="spLink" href="#" target="_blank" rel="noopener">Open in Spotify</a></p>
+  </div>
+</div>
+
+<script>
+/* ============ EDIT THIS SECTION ============ */
+const YEAR = 2026;   // the year the calendar runs
+// track = ID from the Spotify link (open.spotify.com/track/<ID>), note = message under the player
+const DAYS = [
+  {track:"5yUwlZ1IS6Yg1FqyAqK9Ro", note:""},  // 1  Crystallized
+  {track:"2h7vLf7jv2KsRb7fV77w5H", note:""},  // 2  crush
+  {track:"47nlU9itUxuo6CjPOyBxS4", note:""},  // 3  Slow Burn
+  {track:"1naDMP8DaPveD0XRzCfjdo", note:""},  // 4  vxlentine
+  {track:"01QdoYIeb2fraO80DbKgYh", note:""},  // 5  Dopest Girl
+  {track:"7mykoq6R3BArsSpNDjFQTm", note:""},  // 6  I really wanna stay at your house
+  {track:"1s9DTymg5UQrdorZf43JQm", note:""},  // 7  Fell in luv
+  {track:"0BD9boQC7jUTWkAoib4Z0d", note:""},  // 8  Melegim
+  {track:"7MZyREIMPkgc7v5vzCGw87", note:""},  // 9  the kill 2 (baddie)
+  {track:"3l8ACerUtJfRd0rxJJ4Gkx", note:""},  // 10 Radio
+  {track:"4LEom9ycJBEjPlSbcEjLHR", note:""},  // 11 obsessed
+  {track:"2JfyjfqbQrTXMzH8n0fOht", note:""},  // 12 Don't be dumb / trip baby
+  {track:"121zIxb6QTYA8iUfKrmA4U", note:""},  // 13 Typos
+  {track:"05gychGDaYtqT3sWQhZydb", note:""},  // 14 Dramatic Girl
+  {track:"6HexNTb392JS071DoTGo0y", note:""},  // 15 Hummingbird
+  {track:"4lriIG2vNqwDWzOj2I9rtj", note:""},  // 16 Ma Meilleure Ennemie
+  {track:"3fuyYaLhZ2RoP9eWpvfP1H", note:""},  // 17 A new kind of love
+  {track:"6qa9n0SQSqK0JMFvqE54AX", note:""},  // 18 Parasite
+  {track:"0KWjKrlGLJq3FIb4UWaPD7", note:""},  // 19 Do4Love
+  {track:"77Fi5t6oOR6mdAHD2WA08Z", note:""},  // 20 All I want is you
+  {track:"4C4zy9kfjYjr6IcNAdV7ZD", note:""},  // 21 Everything goes on
+  {track:"37CoOXIsgF3NzbK1zHZetk", note:""},  // 22 Mons Lisa
+  {track:"6PGoSes0D9eUDeeAafB2As", note:""},  // 23 Love
+  {track:"1AvuBt1hrjsHeBxFX91Rn6", note:""},  // 24 In the pool
+  {track:"7hKUH1NXQXOt6bQjHhRZQg", note:""}   // 25 Princess
+];
+/* ============================================ */
+
+const $ = id => document.getElementById(id);
+const opened = new Set();
+let current = null;
+
+let testOn = false, testVal = 25;   // TEST-ONLY
+const unlockedUpTo = () => {
+  if (testOn) return testVal;       // TEST-ONLY
+  const now = new Date();           // visitor's local time, so doors open at their midnight
+  if (now < new Date(YEAR, 11, 1)) return 0;
+  if (now >= new Date(YEAR, 11, 26)) return 25;
+  return now.getDate();
+};
+
+function buildGrid(){
+  const up = unlockedUpTo(), grid = $("grid");
+  grid.innerHTML = "";
+  for(let d=1; d<=25; d++){
+    const b = document.createElement("button"), locked = d > up;
+    b.className = "door" + (locked?" locked":"") + (d===up && !testOn?" today":"") + (opened.has(d)?" opened":"");
+    b.innerHTML = `<span class="num">${d}</span>` + (locked?`<span class="lock" aria-hidden="true">🔒</span>`:"") + (opened.has(d)?`<span class="tick" aria-hidden="true">✓</span>`:"");
+    b.setAttribute("aria-label", locked ? `Day ${d}, locked` : `Open day ${d}`);
+    b.onclick = () => locked ? lockedMsg(d) : openDay(d);
+    grid.appendChild(b);
+  }
+}
+function lockedMsg(d){
+  const t = $("toast");
+  t.textContent = `Door ${d} opens on December ${d} at midnight.`;
+  clearTimeout(lockedMsg.t); lockedMsg.t = setTimeout(() => t.textContent = "", 3500);
+}
+
+function openDay(d){
+  current = d; opened.add(d); buildGrid();
+  $("dayLabel").textContent = "December " + d;
+  $("note").textContent = DAYS[d-1].note;
+  $("prev").disabled = d <= 1; $("next").disabled = d >= unlockedUpTo();
+  $("spLink").href = "https://open.spotify.com/track/" + DAYS[d-1].track;
+  $("overlay").classList.add("open");
+  // The player is created while the popup is visible, so Spotify can draw the cover and load the song
+  $("embedHost").innerHTML = '<iframe title="Spotify player, day ' + d + '" src="https://open.spotify.com/embed/track/' + DAYS[d-1].track +
+    '?utm_source=generator&theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
+  $("close").focus({preventScroll:true});
+}
+function closeDay(){
+  $("overlay").classList.remove("open");
+  $("embedHost").innerHTML = "";   // removing the player stops the music
+}
+$("close").onclick = closeDay;
+$("overlay").onclick = e => { if(e.target === $("overlay")) closeDay(); };
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDay(); });
+$("prev").onclick = () => current > 1 && openDay(current - 1);
+$("next").onclick = () => current < unlockedUpTo() && openDay(current + 1);
+
+// TEST-ONLY START
+function testChanged(){
+  $("testToggle").textContent = "Test mode: " + (testOn ? "on" : "off");
+  $("testToggle").setAttribute("aria-pressed", testOn);
+  $("testCtl").hidden = !testOn;
+  $("testDay").textContent = testVal ? "Day " + testVal : "Before Dec 1";
+  if($("overlay").classList.contains("open")) closeDay();
+  buildGrid();
+}
+$("testToggle").onclick = () => { testOn = !testOn; testChanged(); };
+$("dayMinus").onclick = () => { testVal = Math.max(0, testVal - 1); testChanged(); };
+$("dayPlus").onclick = () => { testVal = Math.min(25, testVal + 1); testChanged(); };
+// TEST-ONLY END
+
+buildGrid();
+setInterval(buildGrid, 30000);   // doors unlock on their own at midnight, no refresh needed
+</script>
+</body>
+</html>
