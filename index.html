@@ -54,6 +54,21 @@ header p{margin-top:10px;opacity:.8;font-size:1.05rem}
 .testbar button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 .testbar b{display:inline-block;min-width:92px;text-align:center}
 
+.keybtn{display:block;margin:26px auto 0;width:44px;height:52px;border:0;background:none;cursor:pointer;opacity:.6;padding:6px;transition:opacity .15s}
+.keybtn:hover,.keybtn:focus-visible{opacity:.8}
+.keybtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.keybtn .k{display:block;width:100%;height:100%;background:#000;-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAABgCAYAAACwu0pzAAACmElEQVR42u3cy27TQBSA4d9TA2s2SLwBexawQGLDQyDBA/A6rFiz5hkQBAGlNwKhES2F3qBcpKq0XHpRjc3CjmQiyzNOHWZOeo5kqYmmY39xzhzPOEkE3ASuIz86MXABuDMBmEUDPAL2hUN+Ag8NsAa8F455C2wY4BfQFY6ZBw5M8WBWOOYZwADzAvgjFLIPzJUxq0XuSIw+8LGM2QV6gvPlsIwZvNUkxpPBH2XMcyATWF8WqjArwCeB9WWzCrNdJJOkmAOOqjCpwLzplB+YiuIjJW/2gFd1mCXgmxDMMrBeh/kMvBOCmQGO6zCS8ubx8BOmotFTAZDvwGsXTB/YCRyzAmy4YDaBDwIu+RMXTCIgbypTwdRNdgKNneH6YsO8AX4EnC/rTTCVCRbQWyxtgjkOdF0gK6YqNMFQ908eYxd4OQqmS3iLg//MX5pgloCtAOtLOgrmoFgsCClfpusaGEsH04Hly/xJMAvDl9keY7GYooyM6QNfAsFYV11tmL26oTCU+uKKIZDiac2XJpjUM6YHfG0D0yNfU/MZs1Xzl+GIHS+5Z4Abjjs+5/giHRUJHTnkS8dlx5HjAV4EzmNfUzPAfeCyQ5+3izxwga9SWrn8n9Ep0LbtSts7NmPoz/Vsx6FjvIZiFKMYxShGMYpRjGIUoxjFKEYxilGMYhSjGMWMLZK2O4w9Yi4Bv4EpS7ttPH0ewZB/Nt/lLkBCfic7sWx3JZyZqZbbiRgAsknC6NCsGMWcYkzcesMxxDL5t3dtx7fm80y7XgFcI7/NXrc1uRXv9cykDgUxk5Iz0WkcABSjmBPE4STNNG8BVx2Or0vpy9ih1hnX7d4k5UyiA4BiFKMYL5izLfd3xlfRzIAHtPdzSRH5D2M5xV+7h8tTrc6ZIAAAAABJRU5ErkJggg==) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAABgCAYAAACwu0pzAAACmElEQVR42u3cy27TQBSA4d9TA2s2SLwBexawQGLDQyDBA/A6rFiz5hkQBAGlNwKhES2F3qBcpKq0XHpRjc3CjmQiyzNOHWZOeo5kqYmmY39xzhzPOEkE3ASuIz86MXABuDMBmEUDPAL2hUN+Ag8NsAa8F455C2wY4BfQFY6ZBw5M8WBWOOYZwADzAvgjFLIPzJUxq0XuSIw+8LGM2QV6gvPlsIwZvNUkxpPBH2XMcyATWF8WqjArwCeB9WWzCrNdJJOkmAOOqjCpwLzplB+YiuIjJW/2gFd1mCXgmxDMMrBeh/kMvBOCmQGO6zCS8ubx8BOmotFTAZDvwGsXTB/YCRyzAmy4YDaBDwIu+RMXTCIgbypTwdRNdgKNneH6YsO8AX4EnC/rTTCVCRbQWyxtgjkOdF0gK6YqNMFQ908eYxd4OQqmS3iLg//MX5pgloCtAOtLOgrmoFgsCClfpusaGEsH04Hly/xJMAvDl9keY7GYooyM6QNfAsFYV11tmL26oTCU+uKKIZDiac2XJpjUM6YHfG0D0yNfU/MZs1Xzl+GIHS+5Z4Abjjs+5/giHRUJHTnkS8dlx5HjAV4EzmNfUzPAfeCyQ5+3izxwga9SWrn8n9Ep0LbtSts7NmPoz/Vsx6FjvIZiFKMYxShGMYpRjGIUoxjFKEYxilGMYhSjGMWMLZK2O4w9Yi4Bv4EpS7ttPH0ewZB/Nt/lLkBCfic7sWx3JZyZqZbbiRgAsknC6NCsGMWcYkzcesMxxDL5t3dtx7fm80y7XgFcI7/NXrc1uRXv9cykDgUxk5Iz0WkcABSjmBPE4STNNG8BVx2Or0vpy9ih1hnX7d4k5UyiA4BiFKMYL5izLfd3xlfRzIAHtPdzSRH5D2M5xV+7h8tTrc6ZIAAAAABJRU5ErkJggg==) center/contain no-repeat;transition:background .2s,filter .2s}
+.keybtn.on{opacity:1}
+.keybtn.on .k{background:#ffcf24;filter:drop-shadow(0 0 6px rgba(255,207,36,.9))}
+.codebox{width:min(320px,100%);background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.codebox label{display:block;font-weight:700;margin-bottom:10px}
+.codebox input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--rose);border-radius:12px;background:#fff;color:var(--ink)}
+.codebox input:focus{outline:none;border-color:var(--berry)}
+.codebox #codeErr{min-height:1.3em;margin-top:8px;font-size:.85rem;color:var(--berry)}
+.codebox .row{display:flex;gap:10px;margin-top:8px}
+.codebox button{flex:1;min-height:44px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;background:rgba(74,13,36,.12);color:var(--ink)}
+.codebox #codeGo{background:var(--ink);color:var(--cream)}
+
 /* Popup */
 .overlay{position:fixed;inset:0;background:rgba(74,13,36,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));z-index:10}
 .overlay.open{display:flex}
@@ -95,16 +110,25 @@ header p{margin-top:10px;opacity:.8;font-size:1.05rem}
   <div class="grid" id="grid"></div>
   <p class="toast" id="toast"></p>
   <!-- TEST-ONLY START -->
-  <div class="testbar">
-    <button id="testToggle" aria-pressed="false">Test mode: off</button>
-    <span id="testCtl" hidden>
+  <div class="testbar" id="testbar" hidden>
+    <span id="testCtl">
       <button class="step" id="dayMinus" aria-label="Earlier day">−</button>
       <b id="testDay">Day 25</b>
       <button class="step" id="dayPlus" aria-label="Later day">+</button>
     </span>
   </div>
   <!-- TEST-ONLY END -->
+  <button class="keybtn" id="keyBtn" aria-label="Test mode" aria-pressed="false"><span class="k"></span></button>
 </main>
+
+<div class="overlay" id="codeOverlay" role="dialog" aria-modal="true" aria-label="Enter code">
+  <div class="codebox">
+    <label for="codeInput">Enter code</label>
+    <input id="codeInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p id="codeErr" role="alert"></p>
+    <div class="row"><button id="codeCancel" type="button">Cancel</button><button id="codeGo" type="button">Unlock</button></div>
+  </div>
+</div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Today’s song">
   <div class="player">
@@ -207,17 +231,35 @@ $("next").onclick = () => current < unlockedUpTo() && openDay(current + 1);
 
 // TEST-ONLY START
 function testChanged(){
-  $("testToggle").textContent = "Test mode: " + (testOn ? "on" : "off");
-  $("testToggle").setAttribute("aria-pressed", testOn);
-  $("testCtl").hidden = !testOn;
+  $("testbar").hidden = !testOn;
+  $("keyBtn").classList.toggle("on", testOn);
+  $("keyBtn").setAttribute("aria-pressed", testOn);
   $("testDay").textContent = testVal ? "Day " + testVal : "Before Dec 1";
   if($("overlay").classList.contains("open")) closeDay();
   buildGrid();
 }
-$("testToggle").onclick = () => { testOn = !testOn; testChanged(); };
 $("dayMinus").onclick = () => { testVal = Math.max(0, testVal - 1); testChanged(); };
 $("dayPlus").onclick = () => { testVal = Math.min(25, testVal + 1); testChanged(); };
 // TEST-ONLY END
+
+// Key button: asks for a code once, then switches test mode on (yellow) and off (black)
+const TEST_CODE = "xiii7-5<3";
+let testUnlocked = false;
+function closeCode(){ $("codeOverlay").classList.remove("open"); $("codeInput").value = ""; $("codeErr").textContent = ""; }
+function tryCode(){
+  if($("codeInput").value.trim() === TEST_CODE){
+    testUnlocked = true; closeCode(); testOn = true; testChanged();
+  } else { $("codeErr").textContent = "Wrong code."; $("codeInput").select(); }
+}
+$("keyBtn").onclick = () => {
+  if(testUnlocked){ testOn = !testOn; testChanged(); }
+  else { $("codeOverlay").classList.add("open"); $("codeInput").focus(); }
+};
+$("codeGo").onclick = tryCode;
+$("codeCancel").onclick = closeCode;
+$("codeInput").addEventListener("keydown", e => { if(e.key === "Enter") tryCode(); });
+$("codeOverlay").addEventListener("click", e => { if(e.target === $("codeOverlay")) closeCode(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeCode(); });
 
 buildGrid();
 setInterval(buildGrid, 30000);   // doors unlock on their own at midnight, no refresh needed
